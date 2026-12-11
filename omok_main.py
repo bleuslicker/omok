@@ -25,7 +25,7 @@ while True:
         print(f'{stone}이 이겼습니다!')
         break
     if is_double_three(board, r, c):
-        board[r][c] = EMPTY
+        board[r][c] = EMPTY                  # 되돌리기
         print('3-3 금지 자리입니다. 다른 곳에 두세요.')
         continue
     if is_full(board):
