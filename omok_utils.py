@@ -4,6 +4,10 @@ EMPTY = '·'     # 빈 칸
 BLACK = '흑'    # 흑돌
 WHITE = '백'    # 백돌
 
+
+
+
+
 # [블록 1] 빈 판 만들기 : SIZE×SIZE 2차원 리스트
 def make_board():
     board = []
