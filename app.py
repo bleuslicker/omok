@@ -23,6 +23,9 @@ def new_game(first):                              # 새 판 : 먼저 둘 돌을 
     st.session_state.result = ''                  # '' 진행 중 / '흑' / '백' / '무승부'
     st.session_state.msg = ''                     # 3-3 경고 문구
     st.session_state.page = 'play'
+    st.session_state.history = []
+
+
 
 def go_start():                                   # [새 게임] : 순서 선택 화면으로
     st.session_state.page = 'start'
@@ -47,6 +50,11 @@ if st.session_state.page == 'start':
 else:
     board = st.session_state.board
     done = st.session_state.result != ''
+    if len(st.session_state.history) > 0:
+        last=st.session_state.history[-1]
+    else:
+        last=None
+
     if not done:
         st.write(f'**{MARK[st.session_state.stone]} {st.session_state.stone} 차례**입니다.')
     if st.session_state.msg:
@@ -55,11 +63,18 @@ else:
     for r in range(SIZE):
         cols = st.columns(SIZE, gap='small')
         for c in range(SIZE):
+            if (r, c) == last:
+                button_type = 'primary'
+            else:
+                button_type = 'secondary'
+
             clicked = cols[c].button(MARK[board[r][c]], key=f'{r}-{c}',
-                                     use_container_width=True)
+                                     use_container_width=True, type=button_type)
             if clicked and not done and board[r][c] == EMPTY:
                 stone = st.session_state.stone
                 board[r][c] = stone
+                st.session_state.history.append((r,c))
+                
                 st.session_state.msg = ''
                 if is_win(board, r, c):
                     st.session_state.result = stone
@@ -67,6 +82,7 @@ else:
                 elif is_double_three(board, r, c):
                     board[r][c] = EMPTY                    # 3-3이면 되돌리기
                     st.session_state.msg = '3-3 금지 자리입니다. 다른 곳에 두세요.'
+                    st.session_state.history.pop()
                 elif is_full(board):
                     st.session_state.result = '무승부'
                 else:
