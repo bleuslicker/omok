@@ -34,6 +34,11 @@ def go_home():                                    # [처음으로 돌아가기] 
     st.session_state.wins = {BLACK: 0, WHITE: 0}
     st.session_state.page = 'start'
 
+def undo():
+    if st.session_state.history:
+        r, c = st.session_state.history.pop()
+        st.session_state.stone = st.session_state.board[r][c]
+        st.session_state.board[r][c] = EMPTY
 if 'page' not in st.session_state:                # 처음 접속했을 때만
     go_home()
 
@@ -95,9 +100,11 @@ else:
     elif done:
         st.success(f'{st.session_state.result}이 이겼습니다!')
 
-    c1, c2 = st.columns(2)
-    c1.button('새 게임', on_click=go_start, use_container_width=True)
-    c2.button('처음으로 돌아가기', on_click=go_home, use_container_width=True)
+    c1, c2, c3 = st.columns(3)
+    c1.button('무르기', on_click=undo, disabled=done or not st.session_state.history, use_container_width=True)
+    c2.button('새 게임', on_click=go_start, use_container_width=True)
+    c3.button('처음으로 돌아가기', on_click=go_home, use_container_width=True)
+
 
 # ④ 전적 · 게임 규칙 (항상 아래에)
 wins = st.session_state.wins
